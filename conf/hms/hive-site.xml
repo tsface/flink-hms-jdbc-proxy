@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HMS process only. Do not give this file to Flink.
+  Authorization subject is the JDBC short name proxied by the Kerberos service principal.
+  Default policy store is Hive SQL Standard Authorization. To switch to Ranger, replace
+  hive.security.authorization.manager with the value in ranger-overlay.xml and add the
+  Ranger Hive plugin to the HMS classpath.
+-->
+<configuration>
+    <property>
+        <name>hive.metastore.uris</name>
+        <value>thrift://hms.example.com:9083</value>
+    </property>
+    <property>
+        <name>hive.metastore.sasl.enabled</name>
+        <value>true</value>
+    </property>
+    <property>
+        <name>hive.metastore.kerberos.principal</name>
+        <value>hive/_HOST@EXAMPLE.COM</value>
+    </property>
+    <property>
+        <name>hive.metastore.kerberos.keytab.file</name>
+        <value>/etc/security/keytabs/hive.service.keytab</value>
+    </property>
+
+    <property>
+        <name>hive.security.authorization.enabled</name>
+        <value>true</value>
+    </property>
+    <property>
+        <name>hive.security.authorization.manager</name>
+        <value>org.apache.hadoop.hive.ql.security.authorization.plugin.sqlstd.SQLStdHiveAuthorizerFactory</value>
+    </property>
+    <property>
+        <name>hive.security.authenticator.manager</name>
+        <value>org.apache.hadoop.hive.ql.security.SessionStateUserAuthenticator</value>
+    </property>
+    <property>
+        <name>hive.security.authorization.createtable.owner.grants</name>
+        <value>ALL</value>
+    </property>
+
+    <!-- Hive 3.x key and Hive 4 key. HiveMetaStoreAuthorizer lives in hive-exec, not standalone-metastore. -->
+    <property>
+        <name>hive.metastore.pre.event.listeners</name>
+        <value>org.apache.hadoop.hive.ql.security.authorization.plugin.metastore.HiveMetaStoreAuthorizer</value>
+    </property>
+    <property>
+        <name>metastore.pre.event.listeners</name>
+        <value>org.apache.hadoop.hive.ql.security.authorization.plugin.metastore.HiveMetaStoreAuthorizer</value>
+    </property>
+    <property>
+        <name>hive.metastore.filter.hook</name>
+        <value>org.apache.hadoop.hive.ql.security.authorization.plugin.metastore.HiveMetaStoreAuthorizer</value>
+    </property>
+    <property>
+        <name>metastore.filter.hook</name>
+        <value>org.apache.hadoop.hive.ql.security.authorization.plugin.metastore.HiveMetaStoreAuthorizer</value>
+    </property>
+    <property>
+        <name>metastore.server.filter.enabled</name>
+        <value>true</value>
+    </property>
+</configuration>

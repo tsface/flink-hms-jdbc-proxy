@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Install on HMS (required) so the Kerberos service principal may impersonate JDBC users.
+  The property key is the short name of the Gateway keytab principal.
+  Example principal flink/gateway.example.com@EXAMPLE.COM -> short name "flink".
+-->
+<configuration>
+    <property>
+        <name>hadoop.security.authentication</name>
+        <value>kerberos</value>
+    </property>
+    <property>
+        <name>hadoop.proxyuser.flink.hosts</name>
+        <value>*</value>
+    </property>
+    <property>
+        <name>hadoop.proxyuser.flink.groups</name>
+        <value>*</value>
+    </property>
+</configuration>

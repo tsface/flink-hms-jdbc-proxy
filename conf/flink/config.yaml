@@ -1,0 +1,7 @@
+security.kerberos.login.use-ticket-cache: false
+security.kerberos.login.keytab: /etc/security/keytabs/flink.service.keytab
+security.kerberos.login.principal: flink/gateway.example.com@EXAMPLE.COM
+
+sql-gateway.endpoint.type: hiveserver2-proxy
+sql-gateway.endpoint.hiveserver2-proxy.catalog.hive-conf-dir: /etc/flink/hive-conf
+sql-gateway.endpoint.hiveserver2-proxy.thrift.port: 10000

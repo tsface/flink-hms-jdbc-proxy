@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Flink / SQL Gateway hive-conf-dir. Connection settings only.
+  Do not copy hive.security.authorization.manager or HiveMetaStoreAuthorizer into this file.
+  Those classes are not on the Flink classpath and are enforced inside HMS.
+-->
+<configuration>
+    <property>
+        <name>hive.metastore.uris</name>
+        <value>thrift://hms.example.com:9083</value>
+    </property>
+    <property>
+        <name>hive.metastore.sasl.enabled</name>
+        <value>true</value>
+    </property>
+    <property>
+        <name>hive.metastore.kerberos.principal</name>
+        <value>hive/_HOST@EXAMPLE.COM</value>
+    </property>
+</configuration>
